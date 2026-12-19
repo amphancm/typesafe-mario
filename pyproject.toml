@@ -34,7 +34,7 @@ rl = [
 typesafe-mario = "typesafe_mario.cli:main"
 
 [project.urls]
-Repository = "https://github.com/fhshaik/typesafe-mario"
+Repository = "https://github.com/amphancm/typesafe-mario"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/typesafe_mario"]

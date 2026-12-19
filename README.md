@@ -34,8 +34,10 @@ The initial action set is intentionally small:
 
 ## Requirements
 
-- Python 3.13 or newer
-- A TypeSafe API key in `TYPESAFE_API_KEY` (required for `play` and `--hybrid` mode; not required for local RL)
+- Windows 10 or 11
+- Python 3.13 or newer (the Windows Python launcher is recommended)
+- Microsoft Visual C++ Build Tools, if pip reports a native-package build error
+- A TypeSafe API key in `TYPESAFE_API_KEY` (required for default `play` mode and `--hybrid`; not required for local RL)
 - A legal local setup for Super Mario Bros.
 
 This repository contains no Nintendo ROM or other copyrighted game data. You are
@@ -44,17 +46,50 @@ lawfully.
 
 ## Setup
 
+This branch is intended for Windows. Open PowerShell in the directory where you
+want the repository, clone it, and enter the project:
+
+```powershell
+git clone https://github.com/amphancm/typesafe-mario.git
+cd typesafe-mario
+git switch RL-windows
+```
+
+Create and activate a virtual environment, then install the emulator and development
+dependencies:
+
 ```powershell
 py -3.13 -m venv .venv
+.venv\Scripts\Activate.ps1
 .venv\Scripts\python -m pip install -e ".[mario,dev]"
+```
+
+Set the API key for the current PowerShell session:
+
+```powershell
 $env:TYPESAFE_API_KEY = "your-key"
 ```
 
-To include the Reinforcement Learning stack (PyTorch, Stable-Baselines3, TensorBoard),
-install the `rl` extra as well:
+To keep the key out of shell history, you can use a secret prompt instead:
+
+```powershell
+$secureKey = Read-Host "TypeSafe API key" -AsSecureString
+$env:TYPESAFE_API_KEY = [System.Net.NetworkCredential]::new("", $secureKey).Password
+```
+
+To include the Reinforcement Learning stack (PyTorch, Stable-Baselines3, and
+TensorBoard), install the `rl` extra as well:
 
 ```powershell
 .venv\Scripts\python -m pip install -e ".[mario,rl,dev]"
+```
+
+If PowerShell blocks activation, allow scripts only for the current process and
+activate again:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.venv\Scripts\Activate.ps1
 ```
 
 Inspect the exact JSON and text that will be sent to TypeSafe without launching the
