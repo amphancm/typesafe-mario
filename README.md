@@ -44,6 +44,32 @@ lawfully.
 
 ## Setup
 
+Clone the repository:
+
+```bash
+git clone https://github.com/amphancm/typesafe-mario.git
+cd typesafe-mario
+```
+
+### Ubuntu
+
+Install Python 3.13 or newer and Git, then create the virtual environment and
+install the project dependencies:
+
+```bash
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -e ".[mario,dev]"
+export TYPESAFE_API_KEY="your-key"
+```
+
+To include the Reinforcement Learning stack (PyTorch, Stable-Baselines3, TensorBoard):
+
+```bash
+.venv/bin/python -m pip install -e ".[mario,rl,dev]"
+```
+
+### Windows (PowerShell)
+
 ```powershell
 py -3.13 -m venv .venv
 .venv\Scripts\python -m pip install -e ".[mario,dev]"
