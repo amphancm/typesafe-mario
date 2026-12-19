@@ -11,7 +11,32 @@ from typesafe_mario.cli import build_parser
 from typesafe_mario.dashboard import DashboardCommand, DashboardConfig
 from typesafe_mario.policy import Decision
 from typesafe_mario.rl.env import MarioRLEnv
-from typesafe_mario.rl.play import play_rl
+from typesafe_mario.rl.play import RLPolicy, play_rl
+
+
+def test_rl_policy_loads_without_deserializing_saved_learning_rate(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    captured: dict[str, Any] = {}
+
+    class FakePPO:
+        @staticmethod
+        def load(model_path: str, **kwargs: Any) -> object:
+            captured["model_path"] = model_path
+            captured.update(kwargs)
+            return object()
+
+    monkeypatch.setattr("typesafe_mario.rl.play.PPO", FakePPO)
+
+    policy = RLPolicy(tmp_path / "model.zip")
+
+    assert policy.model is not None
+    assert captured == {
+        "model_path": str(tmp_path / "model.zip"),
+        "device": "cpu",
+        "custom_objects": {"learning_rate": 0.0},
+    }
 
 
 def test_mario_rl_env_captures_distinct_step_frames() -> None:

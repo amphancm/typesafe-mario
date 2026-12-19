@@ -29,7 +29,11 @@ class RLPolicy:
         deterministic: bool = True,
         device: str = "cpu",
     ) -> None:
-        self.model = PPO.load(str(model_path), device=device)
+        self.model = PPO.load(
+            str(model_path),
+            device=device,
+            custom_objects={"learning_rate": 0.0},
+        )
         self.deterministic = deterministic
 
     def choose(self, snapshot: MarioSnapshot, actions: Sequence[Action]) -> Decision:
